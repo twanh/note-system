@@ -435,7 +435,7 @@ class Config:
                            for certain errors',
             'value': None,
             'flags': [f'--disable-{error.get_error_name()}'],
-            'config_name': f'disable_{error.get_error_name().replace("-", "_")}',  # noqa: E501
+            'config_name': 'disable_' + error.get_error_name().replace('-', '_'),  # noqa: E501
             'help': f'Disable: {error.get_help_text()}',
             'action': 'store_true',
             'type': bool,

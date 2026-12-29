@@ -267,10 +267,10 @@ class CheckMode(BaseMode):
 
         errors: List[DocumentErrors] = []
         if os.path.isdir(os.path.abspath(args['in_path'])):
-            self._logger.info(f'Checking directory {args["in_path"]}')
+            self._logger.info(f'Checking directory {args['in_path']}')
             errors = self._check_dir(args['in_path'])
         elif os.path.isfile(os.path.abspath(args['in_path'])):
-            self._logger.info(f'Checking file {args["in_path"]}')
+            self._logger.info(f'Checking file {args['in_path']}')
             doc_err = self._check_file(args['in_path'])
             self._logger.info(
                 f"Found {len(doc_err['errors'])} errors in {args['in_path']}",

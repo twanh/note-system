@@ -19,8 +19,10 @@ from notesystem.notesystem import main
     [
         ('---\ntitle: Test\n---\nBody\n', '---\ntitle: Test\n---\nBody\n'),
         ('---\ntitle: Test\n...\nBody\n', '---\ntitle: Test\n...\nBody\n'),
-        ('---\ntitle: Test\n---\nBody\n---\nMore\n',
-         '---\ntitle: Test\n---\nBody\n---\n\nMore\n'),
+        (
+            '---\ntitle: Test\n---\nBody\n---\nMore\n',
+            '---\ntitle: Test\n---\nBody\n---\n\nMore\n',
+        ),
         ('---\nBody\n', '---\n\nBody\n'),
         ('Body\n---\nMore\n---\nEnd\n', 'Body\n---\n\nMore\n---\n\nEnd\n'),
     ],

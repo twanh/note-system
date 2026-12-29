@@ -14,6 +14,26 @@ from notesystem.modes.check_mode.errors.markdown_errors import TodoError
 from notesystem.notesystem import main
 
 
+@pytest.mark.parametrize(
+    'source, expected',
+    [
+        ('---\ntitle: Test\n---\nBody\n', '---\ntitle: Test\n---\nBody\n'),
+        ('---\ntitle: Test\n...\nBody\n', '---\ntitle: Test\n...\nBody\n'),
+        ('---\ntitle: Test\n---\nBody\n---\nMore\n',
+         '---\ntitle: Test\n---\nBody\n---\n\nMore\n'),
+        ('---\nBody\n', '---\n\nBody\n'),
+        ('Body\n---\nMore\n---\nEnd\n', 'Body\n---\n\nMore\n---\n\nEnd\n'),
+    ],
+)
+def test_separator_fix_preserves_frontmatter(tmpdir: Path, source, expected):
+    file = tmpdir.join('test.md')
+    file.write(source)
+    mode = CheckMode()
+    mode._disabled_errors = []
+    mode._fix_doc_errors(mode._check_file(file.strpath))
+    assert file.read() == expected
+
+
 def test_required_arguments():
     """Does the check mode fail without in path"""
 

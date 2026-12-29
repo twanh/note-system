@@ -143,6 +143,14 @@ class CheckMode(BaseMode):
             self._logger.info(error)
             return DocumentErrors(file_path=file_path, errors=errors)
 
+        # Only a closed block at the start of the file is frontmatter.
+        frontmatter_end = -1
+        if lines and lines[0].rstrip() == '---':
+            for index, candidate in enumerate(lines[1:], start=1):
+                if candidate.rstrip() in ('---', '...'):
+                    frontmatter_end = index
+                    break
+
         for line_nr, line in enumerate(lines):
             # Go through the errors that can occur on the current line
             for err in self.possible_line_markdown_errors:
@@ -158,7 +166,7 @@ class CheckMode(BaseMode):
             for m_err in self.possible_multi_line_markdown_errors:
                 # SeperatorError needs access to multiple lines
                 if isinstance(m_err, SeperatorError):
-                    if line_nr == len(lines) - 1:
+                    if line_nr <= frontmatter_end or line_nr == len(lines) - 1:
                         continue
                     if not m_err.validate([line, lines[line_nr + 1]]):
                         if m_err.get_error_name() not in self._disabled_errors:
